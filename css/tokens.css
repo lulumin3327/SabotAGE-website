@@ -1,15 +1,21 @@
 /* 共用變數 */
 :root{
+  /* 團隊標準色 */
   --temple-red:#c84729;
   --temple-blue:#137173;
-  --white:#ffffff;
-  --ink:#292723;
-  --moss:#48564A;
   --black:#000000;
-  --crimson:#762C43;
-  --paper-light:#E6D8B8;   /* 紙色淡階，用於大面積底色 */
-  --paper-dim:#A8956C;     /* 次要文字(深底) */
-  --line:rgba(208,185,140,.35);
+  --white:#ffffff;
+  /* 輔助色 */
+  --dark-green:#115C3E;
+  --light-blue:#4ABDCA;
+
+  /* 舊變數名稱 → 對應到標準色（style.css 仍在使用，之後可逐步改名） */
+  --ink:#0d0d0d;                        /* 深底：近黑，略帶層次【暫定】 */
+  --moss:var(--dark-green);
+  --crimson:var(--temple-red);
+  --white-dim:rgba(255,255,255,.68);    /* 次要文字(深底) */
+  --white-light:var(--white);
+  --line:rgba(255,255,255,.22);
 
   --font-display:"Noto Serif TC","Songti TC","PMingLiU",serif;
   --font-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;

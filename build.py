@@ -1,9 +1,52 @@
 # 產生 7 個頁面（共用導覽列與頁尾）。執行：python3 build.py
 P=[("index","首頁","Home"),("world","世界觀","World"),("gameplay","遊戲玩法","Gameplay"),("characters","角色圖鑑","Characters"),("compendium","遊戲圖鑑","Compendium"),("collection","作品典藏","Collection"),("about","關於我們","About")]
+# 首頁使用插畫式入口（取代一般導覽列），內容與 index.html 同步
+LANDING='''
+    <header class="landing">
+        <!-- 背景插畫【待補】：團隊提供廟宇、兩側柱飾、下方拱橋插畫後，替換 .landing-art 內的 SVG 佔位圖 -->
+        <div class="landing-art" aria-hidden="true">
+            <div class="pillar left">【柱飾插畫待補】</div>
+            <div class="pillar right">【柱飾插畫待補】</div>
+            <svg class="temple" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMax meet">
+                <g fill="#5f7d78" stroke="#000" stroke-width="3">
+                    <rect x="60" y="250" width="880" height="170"/>
+                    <path d="M40 260 L140 205 H860 L960 260 Z"/>
+                    <rect x="230" y="140" width="540" height="110"/>
+                    <path d="M170 160 L300 70 H700 L830 160 Z"/>
+                    <path d="M330 75 L420 20 H580 L670 75 Z"/>
+                    <path d="M380 230 L500 170 L620 230 Z"/>
+                </g>
+                <g fill="#000">
+                    <rect x="420" y="300" width="160" height="120"/>
+                    <rect x="120" y="290" width="40" height="70"/><rect x="200" y="290" width="40" height="70"/>
+                    <rect x="760" y="290" width="40" height="70"/><rect x="840" y="290" width="40" height="70"/>
+                </g>
+                <text x="500" y="270" text-anchor="middle" fill="#fff" font-size="22" opacity=".7">【廟宇插畫待補】</text>
+            </svg>
+        </div>
+
+        <div class="crest">
+            <h1 class="crest-logo"><span>蝕古不化</span><small>SABOTAGE</small></h1>
+            <nav aria-label="主選單">
+                <ul role="list">
+                    <li class="n-char"><a href="characters.html">角色圖鑑</a></li>
+                    <li class="n-comp"><a href="compendium.html">遊戲圖鑑</a></li>
+                    <li class="n-play"><a href="gameplay.html">遊戲玩法</a></li>
+                    <li class="n-coll"><a href="collection.html">作品典藏</a></li>
+                    <li class="n-world"><a href="world.html">世界觀</a></li>
+                    <li class="n-about"><a href="about.html">關於我們</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- 【暫定】腳印圖示待補。進入探索：先捲動到下方首頁內容，之後可改為連到指定頁面 -->
+        <a class="enter" href="#explore">進入探索</a>
+    </header>
+'''
 def page(k,title,body,head=""):
     nav="".join(f'<li><a href="{f}.html"{" aria-current=page" if f==k else ""}>{z}</a></li>' for f,z,_ in P)
-    return f'''<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}｜蝕古不化 SabotAGE</title><link rel="stylesheet" href="css/style.css"></head><body>
-<header class="nav"><div class="wrap"><a class="logo" href="index.html">蝕古不化<small>SABOTAGE</small></a><nav aria-label="主選單"><ul id="menu">{nav}</ul></nav><a class="btn" href="gameplay.html">前往體驗</a><button class="menu-btn" aria-expanded="false" aria-controls="menu">選單</button></div></header>
+    return f'''<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}｜蝕古不化 SabotAGE</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/tokens.css">{'<link rel="stylesheet" href="css/home.css">' if k=="index" else ""}</head><body>
+{LANDING if k=="index" else f'''<header class="nav"><div class="wrap"><a class="logo" href="index.html">蝕古不化<small>SABOTAGE</small></a><nav aria-label="主選單"><ul id="menu">{nav}</ul></nav><a class="btn" href="gameplay.html">前往體驗</a><button class="menu-btn" aria-expanded="false" aria-controls="menu">選單</button></div></header>'''}
 <main>{body}</main>
 <footer><div class="wrap"><div class="grid"><div><strong class="logo">蝕古不化 SABOTAGE</strong><p class="muted">原創台灣民俗恐怖桌遊。【待補：學校／系所／畢業展資訊】</p></div><ul>{"".join(f'<li><a href="{f}.html">{z}</a></li>' for f,z,_ in P[:4])}</ul><ul>{"".join(f'<li><a href="{f}.html">{z}</a></li>' for f,z,_ in P[4:])}<li>【待補：社群連結】</li></ul></div><p class="muted" style="margin-top:2rem">© 2026 蝕古不化 SabotAGE ｜畢業專題作品</p></div></footer><script src="js/main.js"></script></body></html>'''
 def sh(n,t,sub=""): return f'<div class="sh"><span class="stamp">{n}</span><div><h2>{t}</h2>{f"<p class=muted>{sub}</p>" if sub else ""}</div></div>'
@@ -16,8 +59,7 @@ LOREM="【文案待補】此處放入專題實際內容。"
 out={}
 # HOME
 feat=[("動態地塊","地塊拼接建構建築"),("雙層地圖","現實與特殊空間探索"),("節氣事件","節氣影響局勢"),("HP／SAN","生存與理智系統"),("多陣營結局","選擇決定走向")]
-out["index"]=('''<section class="hero"><div class="wrap split"><div><span class="label">檔案編號【待補】</span><h1>當歷史被遺忘，<br>究竟誰才是<br>真正的破壞者？</h1><p class="lead">一座被遺忘的老建築，一場關於保存與拆除的博弈。【簡介待補】</p><div class="row"><a class="btn" href="world.html">探索世界觀</a><a class="btn ghost" href="gameplay.html">了解遊戲玩法</a></div></div>'''+ph("主視覺：台灣歷史建築＋超自然氛圍","tall")+'</div></section>'
-+sec("paper","壹","遊戲簡介",f'<div class="split"><p>{LOREM}遊戲類型：【待補】。核心概念：【待補】。</p>{ph("遊戲介紹圖")}</div>')
+out["index"]=(sec("paper","壹","遊戲簡介",f'<div class="split"><p>{LOREM}遊戲類型：【待補】。核心概念：【待補】。</p>{ph("遊戲介紹圖")}</div>').replace('<section class="paper">','<section class="paper" id="explore">',1)
 +sec("dark","貳","核心特色",cards([f'<div class="frame"><h3>{a}</h3><p class="muted">{b}</p></div>' for a,b in feat]))
 +sec("crimson","參","世界觀預覽",f'<div class="split">{ph("歷史建築")}<div><p>{LOREM}</p><a class="btn ghost" href="world.html">進入世界觀</a></div></div>')
 +sec("paper","肆","遊戲配件預覽",cards([ph(x,"sq") for x in["遊戲版圖","卡牌","地塊","配件"]]))
@@ -71,4 +113,6 @@ out["about"]=(head("關於我們","設計理念、議題轉譯與團隊")
 +sec("paper","伍","設計與開發歷程",'<ol class="steps">'+"".join('<li><h3>【階段待補】</h3></li>' for _ in range(4))+'</ol>')
 +sec("dark","陸","團隊成員",cards([f'<div class="tile-card">{ph("照片","sq")}<h3>【姓名】</h3><p class="muted">【職責】</p></div>' for _ in range(4)]))
 +sec("paper","柒","畢業展資訊",'<div class="frame"><p>展覽名稱／時間／地點：【待補】</p></div>'))
-for k,z,_ in P: open(k+".html","w",encoding="utf-8").write(page(k,z,out[k]))
+import sys
+OUT=sys.argv[1] if len(sys.argv)>1 else "."
+for k,z,_ in P: open(OUT+"/"+k+".html","w",encoding="utf-8").write(page(k,z,out[k]))
