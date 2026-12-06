@@ -27,7 +27,7 @@
   max-width: none;
 }
 .l-sun       { top: 0; left: 50%; width: 30cqw; transform: translateX(-50%); }
-.l-mountains { left: 0; bottom: 14cqh; width: 100cqw; }
+.l-mountains { left: 0; bottom: 19cqh; width: 100cqw; }
 .l-houses    { left: 50%; bottom: 7cqh; width: 84cqw; transform: translateX(-50%); }
 /* 柱子：用 border-image 把柱頭（上 170px）與柱身（下 808px）保持原樣，只拉長中間的方塊段，
    這樣在不同螢幕比例下柱子都能接到上方屋簷而不變形 */
@@ -127,8 +127,9 @@
 /* ---------- 直式螢幕（手機）：跟桌機一樣整頁一張插畫，選單疊在天空區 ---------- */
 @media (max-aspect-ratio: 1/1) {
   .l-sun       { width: 72cqw; }
-  .crest-logo  { top: 3.2cqh; width: 58cqw; }
-  .l-mountains { width: min(220cqw, 160cqh); left: 50%; transform: translateX(-50%); bottom: 30cqw; }
+  /* 標題中線對齊柱頭上緣（柱頭上緣 = 1.5cqh + 15cqw；標題高 = 58cqw × 257/1200 ≈ 12.4cqw） */
+  .crest-logo  { top: calc(1.5cqh + 15cqw - 6.2cqw); width: 58cqw; }
+  .l-mountains { width: min(220cqw, 160cqh); left: 50%; transform: translateX(-50%); bottom: 44cqw; }
   .l-houses    { width: min(180cqw, 100cqh); bottom: 3cqw; }
   .l-arch      { width: min(128cqw, 90cqh); bottom: 0; }
   .l-pillar    { --pw: 14cqw; --ph: calc(100cqh - 1.5cqh - 15cqw); }
