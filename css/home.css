@@ -29,7 +29,22 @@
 .l-sun       { top: 0; left: 50%; width: 30cqw; transform: translateX(-50%); }
 .l-mountains { left: 0; bottom: 14cqh; width: 100cqw; }
 .l-houses    { left: 50%; bottom: 7cqh; width: 84cqw; transform: translateX(-50%); }
-.l-pillar    { bottom: 0; height: 84cqh; }
+/* 柱子：用 border-image 把柱頭（上 170px）與柱身（下 808px）保持原樣，只拉長中間的方塊段，
+   這樣在不同螢幕比例下柱子都能接到上方屋簷而不變形 */
+.l-pillar {
+  --pw: 12.43cqh;            /* 柱寬 */
+  --ph: 84cqh;               /* 柱高 */
+  bottom: 0;
+  width: var(--pw);
+  height: var(--ph);
+  border-style: solid;
+  border-width: calc(var(--pw) * 170 / 164) 0 calc(var(--pw) * 808 / 164);
+  border-image-slice: 170 0 808 fill;
+  border-image-width: calc(var(--pw) * 170 / 164) 0 calc(var(--pw) * 808 / 164);
+  border-image-repeat: round;
+}
+.l-pillar.left  { border-image-source: url("../images/home/pillar-l.webp"); }
+.l-pillar.right { border-image-source: url("../images/home/pillar-r.webp"); }
 .l-pillar.left  { left: 3cqw; }
 .l-pillar.right { right: 3cqw; }
 .l-corner    { top: 3.5cqh; width: 24cqw; }
@@ -113,10 +128,10 @@
 @media (max-aspect-ratio: 1/1) {
   .l-sun       { width: 72cqw; }
   .crest-logo  { top: 3.2cqh; width: 58cqw; }
-  .l-mountains { width: min(220cqw, 160cqh); left: 50%; transform: translateX(-50%); bottom: calc(2cqh + 40cqw); }
-  .l-houses    { width: min(150cqw, 100cqh); bottom: calc(2cqh + 14cqw); }
+  .l-mountains { width: min(220cqw, 160cqh); left: 50%; transform: translateX(-50%); bottom: 30cqw; }
+  .l-houses    { width: min(180cqw, 100cqh); bottom: 3cqw; }
   .l-arch      { width: min(128cqw, 90cqh); bottom: 0; }
-  .l-pillar    { height: auto; width: 14cqw; bottom: 0; }
+  .l-pillar    { --pw: 14cqw; --ph: calc(100cqh - 1.5cqh - 15cqw); }
   .l-pillar.left  { left: 2cqw; }
   .l-pillar.right { right: 2cqw; }
   .l-corner    { width: 46cqw; top: 1.5cqh; }

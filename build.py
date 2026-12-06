@@ -11,8 +11,8 @@ LANDING='''
       <img class="l-sun" src="images/home/sun.webp" alt="">
       <img class="l-mountains" src="images/home/mountains.webp" alt="">
       <img class="l-houses" src="images/home/houses.webp" alt="">
-      <img class="l-pillar left" src="images/home/pillar-l.webp" alt="">
-      <img class="l-pillar right" src="images/home/pillar-r.webp" alt="">
+      <div class="l-pillar left"></div>
+      <div class="l-pillar right"></div>
       <img class="l-corner left" src="images/home/corner-l.webp" alt="">
       <img class="l-corner right" src="images/home/corner-r.webp" alt="">
       <img class="l-arch" src="images/home/arch.webp" alt="">
