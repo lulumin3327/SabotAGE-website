@@ -1,3 +1,5 @@
+import time
+V=time.strftime("%Y%m%d%H%M")  # 版本號：每次產生頁面都會更新，避免瀏覽器快取到舊的 CSS／圖片
 # 產生 7 個頁面（共用導覽列與頁尾）。執行：python3 build.py
 P=[("explore","首頁","Home"),("world","世界觀","World"),("gameplay","遊戲玩法","Gameplay"),("characters","角色圖鑑","Characters"),("compendium","遊戲圖鑑","Compendium"),("collection","作品典藏","Collection"),("about","關於我們","About")]
 # index.html 是插畫式入口頁（只有這個畫面），按「進入探索」才進到 explore.html（網站首頁內容）
@@ -34,10 +36,10 @@ LANDING='''
 '''
 def page(k,title,body,head=""):
     nav="".join(f'<li><a href="{f}.html"{" aria-current=page" if f==k else ""}>{z}</a></li>' for f,z,_ in P)
-    return f'''<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}｜蝕古不化 SabotAGE</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/tokens.css"></head><body>
+    return f'''<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}｜蝕古不化 SabotAGE</title><link rel="stylesheet" href="css/style.css?v={V}"><link rel="stylesheet" href="css/tokens.css?v={V}"></head><body>
 <header class="nav"><div class="wrap"><a class="logo" href="index.html">蝕古不化<small>SABOTAGE</small></a><nav aria-label="主選單"><ul id="menu">{nav}</ul></nav><a class="btn" href="gameplay.html">前往體驗</a><button class="menu-btn" aria-expanded="false" aria-controls="menu">選單</button></div></header>
 <main>{body}</main>
-<footer><div class="wrap"><div class="grid"><div><strong class="logo">蝕古不化 SABOTAGE</strong><p class="muted">原創台灣民俗恐怖桌遊。【待補：學校／系所／畢業展資訊】</p></div><ul>{"".join(f'<li><a href="{f}.html">{z}</a></li>' for f,z,_ in P[:4])}</ul><ul>{"".join(f'<li><a href="{f}.html">{z}</a></li>' for f,z,_ in P[4:])}<li>【待補：社群連結】</li></ul></div><p class="muted" style="margin-top:2rem">© 2026 蝕古不化 SabotAGE ｜畢業專題作品</p></div></footer><script src="js/main.js"></script></body></html>'''
+<footer><div class="wrap"><div class="grid"><div><strong class="logo">蝕古不化 SABOTAGE</strong><p class="muted">原創台灣民俗恐怖桌遊。【待補：學校／系所／畢業展資訊】</p></div><ul>{"".join(f'<li><a href="{f}.html">{z}</a></li>' for f,z,_ in P[:4])}</ul><ul>{"".join(f'<li><a href="{f}.html">{z}</a></li>' for f,z,_ in P[4:])}<li>【待補：社群連結】</li></ul></div><p class="muted" style="margin-top:2rem">© 2026 蝕古不化 SabotAGE ｜畢業專題作品</p></div></footer><script src="js/main.js?v={V}"></script></body></html>'''
 def sh(n,t,sub=""): return f'<div class="sh"><span class="stamp">{n}</span><div><h2>{t}</h2>{f"<p class=muted>{sub}</p>" if sub else ""}</div></div>'
 def ph(t,c=""): return f'<div class="ph {c}">【圖片待補】{t}</div>'
 def sec(cls,n,t,inner,sub=""): return f'<section class="{cls}"><div class="wrap">{sh(n,t,sub)}{inner}</div></section>'
@@ -106,4 +108,4 @@ import sys
 OUT=sys.argv[1] if len(sys.argv)>1 else "."
 for k,z,_ in P: open(OUT+"/"+k+".html","w",encoding="utf-8").write(page(k,z,out[k]))
 # 入口頁：只有插畫畫面，沒有導覽列與頁尾
-open(OUT+"/index.html","w",encoding="utf-8").write(f'''<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>蝕古不化 SabotAGE</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/home.css"></head><body class="landing-page">{LANDING}</body></html>''')
+open(OUT+"/index.html","w",encoding="utf-8").write(f'''<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>蝕古不化 SabotAGE</title><link rel="stylesheet" href="css/style.css?v={V}"><link rel="stylesheet" href="css/tokens.css?v={V}"><link rel="stylesheet" href="css/home.css?v={V}"></head><body class="landing-page">{LANDING}</body></html>''')
