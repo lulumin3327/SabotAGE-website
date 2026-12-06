@@ -9,13 +9,13 @@
   background: #0b0a0c url("../images/home/bg.webp") center / cover no-repeat;
 }
 
-/* 舞台：固定 16:10 比例，依視窗大小等比縮放；裡面的位置都用 cqw / cqh（舞台寬、高的 1%） */
+/* 舞台：桌機填滿整個視窗（柱子貼齊螢幕最左、最右）；裡面的位置都用 cqw / cqh（舞台寬、高的 1%） */
 .stage {
   position: relative;
   container-type: size;
-  width: min(100vw, 160vh);
-  width: min(100vw, 160svh);
-  aspect-ratio: 16 / 10;
+  width: 100vw;
+  height: 100vh;
+  height: 100svh;
   overflow: hidden;
   background: url("../images/home/bg.webp") center / cover no-repeat;
 }
@@ -112,7 +112,7 @@
 @media (max-aspect-ratio: 1/1) {
   .landing-page { place-items: start center; overflow: auto; }
   .landing { width: 100%; padding-bottom: 11rem; }
-  .stage { width: 100vw; overflow: visible; }
+  .stage { width: 100vw; height: auto; aspect-ratio: 16 / 10; overflow: visible; }
   .crest { position: absolute; top: 100%; left: 0; right: 0; padding: 1.5rem 1rem; }
   .crest ul {
     display: grid;
