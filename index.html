@@ -1,42 +1,31 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>蝕古不化 SabotAGE</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/home.css"></head><body class="landing-page">
-    <header class="landing">
-        <!-- 背景插畫【待補】：團隊提供廟宇、兩側柱飾、下方拱橋插畫後，替換 .landing-art 內的 SVG 佔位圖 -->
-        <div class="landing-art" aria-hidden="true">
-            <div class="pillar left">【柱飾插畫待補】</div>
-            <div class="pillar right">【柱飾插畫待補】</div>
-            <svg class="temple" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMax meet">
-                <g fill="#5f7d78" stroke="#000" stroke-width="3">
-                    <rect x="60" y="250" width="880" height="170"/>
-                    <path d="M40 260 L140 205 H860 L960 260 Z"/>
-                    <rect x="230" y="140" width="540" height="110"/>
-                    <path d="M170 160 L300 70 H700 L830 160 Z"/>
-                    <path d="M330 75 L420 20 H580 L670 75 Z"/>
-                    <path d="M380 230 L500 170 L620 230 Z"/>
-                </g>
-                <g fill="#000">
-                    <rect x="420" y="300" width="160" height="120"/>
-                    <rect x="120" y="290" width="40" height="70"/><rect x="200" y="290" width="40" height="70"/>
-                    <rect x="760" y="290" width="40" height="70"/><rect x="840" y="290" width="40" height="70"/>
-                </g>
-                <text x="500" y="270" text-anchor="middle" fill="#fff" font-size="22" opacity=".7">【廟宇插畫待補】</text>
-            </svg>
-        </div>
-
-        <div class="crest">
-            <h1 class="crest-logo"><span>蝕古不化</span><small>SABOTAGE</small></h1>
-            <nav aria-label="主選單">
-                <ul role="list">
-                    <li class="n-char"><a href="characters.html">角色圖鑑</a></li>
-                    <li class="n-comp"><a href="compendium.html">遊戲圖鑑</a></li>
-                    <li class="n-play"><a href="gameplay.html">遊戲玩法</a></li>
-                    <li class="n-coll"><a href="collection.html">作品典藏</a></li>
-                    <li class="n-world"><a href="world.html">世界觀</a></li>
-                    <li class="n-about"><a href="about.html">關於我們</a></li>
-                </ul>
-            </nav>
-        </div>
-
-        <!-- 【暫定】腳印圖示待補 -->
-        <a class="enter" href="explore.html">進入探索</a>
-    </header>
+<header class="landing">
+  <div class="stage">
+    <!-- 圖層由下往上：背景漸層 → 黑太陽 → 山 → 房子 → 柱身 → 柱身上方 → 拱橋 → 綠色框框 -->
+    <div class="layers" aria-hidden="true">
+      <img class="l-sun" src="images/home/sun.webp" alt="">
+      <img class="l-mountains" src="images/home/mountains.webp" alt="">
+      <img class="l-houses" src="images/home/houses.webp" alt="">
+      <img class="l-pillar left" src="images/home/pillar-l.webp" alt="">
+      <img class="l-pillar right" src="images/home/pillar-r.webp" alt="">
+      <img class="l-corner left" src="images/home/corner-l.webp" alt="">
+      <img class="l-corner right" src="images/home/corner-r.webp" alt="">
+      <img class="l-arch" src="images/home/arch.webp" alt="">
+      <div class="l-frame"></div>
+    </div>
+    <h1 class="crest-logo"><img src="images/home/logo.webp" alt="蝕古不化 SabotAGE"></h1>
+    <nav class="crest" aria-label="主選單">
+      <ul role="list">
+        <li class="n-char"><a href="characters.html">角色圖鑑</a></li>
+        <li class="n-comp"><a href="compendium.html">遊戲圖鑑</a></li>
+        <li class="n-play"><a href="gameplay.html">遊戲玩法</a></li>
+        <li class="n-coll"><a href="collection.html">作品典藏</a></li>
+        <li class="n-world"><a href="world.html">世界觀</a></li>
+        <li class="n-about"><a href="about.html">關於我們</a></li>
+      </ul>
+    </nav>
+    <!-- 【暫定】腳印圖示待補 -->
+    <a class="enter" href="explore.html">進入探索</a>
+  </div>
+</header>
 </body></html>

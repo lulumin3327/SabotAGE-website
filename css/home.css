@@ -1,96 +1,76 @@
-/* 首頁：插畫式入口（依設計稿 S__15974404） */
-.landing {
-  position: relative;
+/* 首頁：插畫式入口（依主圖 S__15974404 排版，圖層來自團隊「要改的圖檔」） */
+.landing-page {
+  margin: 0;
   min-height: 100vh;
   min-height: 100svh;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: var(--sp-3) var(--sp-3) 0;
-  /* 上黑 → 中段紅褐 → 下方藍綠【暫定漸層，對照設計稿取色】 */
-  background:
-    radial-gradient(ellipse 70% 45% at 50% 100%, rgba(19, 113, 115, 0.55), transparent 70%),
-    linear-gradient(180deg, var(--black) 0%, #1a0d08 18%, #4a1f12 42%, #7a3018 60%, #3b2a24 78%, var(--temple-blue) 100%);
-}
-
-/* ---------- 插畫佔位 ---------- */
-.landing-art {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.landing-art .temple {
-  position: absolute;
-  left: 50%;
-  bottom: 70px;
-  width: min(1000px, 92vw);
-  transform: translateX(-50%);
-  opacity: 0.9;
-}
-.pillar {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: clamp(48px, 9vw, 120px);
   display: grid;
   place-items: center;
-  writing-mode: vertical-rl;
-  font-size: var(--fs-xs);
-  color: var(--white-dim);
-  background: repeating-linear-gradient(180deg, rgba(200, 71, 41, 0.55) 0 40px, rgba(200, 71, 41, 0.35) 40px 80px);
-  border: 1px dashed var(--line);
+  overflow: hidden;
+  background: #0b0a0c url("../images/home/bg.webp") center / cover no-repeat;
 }
-.pillar.left { left: 0; }
-.pillar.right { right: 0; }
 
-/* ---------- 標題＋六個選單 ---------- */
-.crest {
+/* 舞台：固定 16:10 比例，依視窗大小等比縮放；裡面的位置都用 cqw / cqh（舞台寬、高的 1%） */
+.stage {
   position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  grid-template-rows: auto auto auto;
-  align-items: center;
-  row-gap: var(--sp-2);
-  width: 100%;
-  max-width: 900px;
+  container-type: size;
+  width: min(100vw, 160vh);
+  width: min(100vw, 160svh);
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: url("../images/home/bg.webp") center / cover no-repeat;
 }
-.crest nav,
-.crest ul {
-  display: contents;
-}
-.crest ul {
-  list-style: none;
-}
-.crest-logo {
-  grid-column: 2;
-  grid-row: 1;
-  align-self: start;
-  margin: calc(-1 * var(--sp-3)) 0 0;
-  padding: var(--sp-4) clamp(1rem, 3vw, 2.5rem) var(--sp-2);
-  /* 標題後方的暗色圓形 */
-  background: radial-gradient(circle 12rem at 50% 15%, #14141c 0 99%, transparent 100%);
-  font: 900 clamp(2.4rem, 5vw, 3.6rem) / 1 var(--font-display);
-  letter-spacing: 0.04em;
-  text-align: center;
-}
-.crest-logo small {
+.layers > * {
+  position: absolute;
   display: block;
-  margin-top: 0.4rem;
-  font: 500 0.75rem var(--font-body);
-  letter-spacing: 0.4em;
-  color: var(--white-dim);
+  pointer-events: none;
+  user-select: none;
+}
+.l-sun       { top: 0; left: 50%; width: 30cqw; transform: translateX(-50%); }
+.l-mountains { left: 0; bottom: 14cqh; width: 100cqw; }
+.l-houses    { left: 50%; bottom: 7cqh; width: 84cqw; transform: translateX(-50%); }
+.l-pillar    { bottom: 0; height: 84cqh; }
+.l-pillar.left  { left: 3cqw; }
+.l-pillar.right { right: 3cqw; }
+.l-corner    { top: 3.5cqh; width: 24cqw; }
+.l-corner.left  { left: 3cqw; }
+.l-corner.right { right: 3cqw; }
+.l-arch      { left: 50%; bottom: 2cqh; width: 92cqw; transform: translateX(-50%); }
+/* 綠色框框：用 border-image 九宮格切，四角不變形、邊條延伸以配合舞台比例 */
+.l-frame {
+  inset: 0;
+  border-style: solid;
+  border-width: 2.5cqw 4.8cqw 2.1cqw;
+  border-image: url("../images/home/frame.webp") 88 169 72 / 2.5cqw 4.8cqw 2.1cqw stretch;
 }
 
+/* ---------- 標題 ---------- */
+.crest-logo {
+  position: absolute;
+  z-index: 2;
+  top: 6cqh;
+  left: 50%;
+  width: 24cqw;
+  margin: 0;
+  transform: translateX(-50%);
+}
+.crest-logo img { display: block; width: 100%; height: auto; }
+
+/* ---------- 六個選單（位置照主圖） ---------- */
+.crest ul { list-style: none; margin: 0; padding: 0; }
+.crest li {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+}
 .crest li a {
   display: inline-block;
-  padding: 0.5rem 1.4rem;
-  min-height: 44px;
-  font: 700 clamp(1.1rem, 2vw, 1.6rem) var(--font-display);
-  letter-spacing: 0.08em;
+  padding: 0.3em 0.9em;
+  font: 900 clamp(0.9rem, 3.6cqh, 2.2rem) / 1.2 var(--font-display);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
   text-decoration: none;
   color: var(--white);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
   transition: background var(--ease), color var(--ease);
 }
 /* hover：目前先用白底（之後換成圖樣底） */
@@ -98,36 +78,26 @@
 .crest li a:focus-visible {
   background: var(--white);
   color: var(--black);
+  text-shadow: none;
 }
+.n-char  { left: 27cqw; top: 9cqh; }
+.n-comp  { left: 73cqw; top: 9cqh; }
+.n-play  { left: 33cqw; top: 19cqh; }
+.n-coll  { left: 67cqw; top: 19cqh; }
+.n-world { left: 42cqw; top: 29cqh; }
+.n-about { left: 58cqw; top: 29cqh; }
 
-/* 位置：第一排在標題兩側、第二排略往內、第三排在標題正下方 */
-.n-char  { grid-column: 1; grid-row: 1; justify-self: end; margin-right: clamp(1rem, 4vw, 3rem); }
-.n-comp  { grid-column: 3; grid-row: 1; justify-self: start; margin-left: clamp(1rem, 4vw, 3rem); }
-.n-play  { grid-column: 1; grid-row: 2; justify-self: end; }
-.n-coll  { grid-column: 3; grid-row: 2; justify-self: start; }
-.n-world { grid-column: 2; grid-row: 3; justify-self: start; }
-.n-about { grid-column: 2; grid-row: 3; justify-self: end; }
-
-/* ---------- 進入探索 ---------- */
+/* ---------- 進入探索（放在拱橋中間的深色區） ---------- */
 .enter {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   left: 50%;
-  bottom: 28px;
+  bottom: 6cqh;
   transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.9rem 3rem 1rem;
-  min-height: 44px;
-  /* 深色底＋紅色拱框【暫定，之後換插畫】 */
-  background: #231a17;
-  border: 6px solid var(--temple-red);
-  border-radius: 120px 120px 24px 24px / 60px 60px 24px 24px;
-  box-shadow: 0 0 0 3px var(--black), 0 -10px 40px rgba(0, 0, 0, 0.5);
-  font: 900 clamp(1.6rem, 3.5vw, 2.4rem) / 1 var(--font-display);
+  padding: 0.25em 1em;
+  font: 900 clamp(1.1rem, 7cqh, 4rem) / 1.2 var(--font-display);
   letter-spacing: 0.08em;
-  color: var(--white); /* 設計稿為黃色；標準色未含黃色，先用白【待確認】 */
+  color: var(--white); /* 主圖為黃色；標準色未含黃色，先用白【待確認】 */
   text-decoration: none;
   white-space: nowrap;
   transition: background var(--ease), color var(--ease);
@@ -137,25 +107,19 @@
   background: var(--white);
   color: var(--black);
 }
-/* ---------- 手機 ---------- */
-@media (max-width: 640px) {
-  .crest {
+
+/* ---------- 直式螢幕（手機）：插畫在上，選單排在下面 ---------- */
+@media (max-aspect-ratio: 1/1) {
+  .landing-page { place-items: start center; overflow: auto; }
+  .landing { width: 100%; padding-bottom: 11rem; }
+  .stage { width: 100vw; overflow: visible; }
+  .crest { position: absolute; top: 100%; left: 0; right: 0; padding: 1.5rem 1rem; }
+  .crest ul {
+    display: grid;
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: none;
-    row-gap: var(--sp-1);
+    gap: 0.5rem;
     justify-items: center;
   }
-  .crest-logo {
-    grid-column: 1 / -1;
-    grid-row: auto;
-    margin-bottom: var(--sp-2);
-  }
-  .crest li {
-    grid-column: auto !important;
-    grid-row: auto !important;
-    justify-self: center !important;
-    margin: 0 !important;
-  }
-  .pillar { width: 28px; font-size: 0; }
-  .enter { padding: 0.8rem 2rem; }
+  .crest li { position: static; transform: none; }
+  .crest li a { font-size: 1.15rem; }
 }
