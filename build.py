@@ -60,8 +60,8 @@ out["explore"]=(sec("paper","壹","遊戲簡介",f'<div class="split"><p>{LOREM}
 # WORLD
 out["world"]=(head("世界觀","現實與異常之間的歷史建築")
 +'<div class="wrap" style="padding-top:2rem"><div class="chips" role="group" aria-label="空間切換"><button class="chip" data-space="real" aria-pressed="true">現實空間</button><button class="chip" data-space="spirit" aria-pressed="false">特殊空間</button></div></div>'
-+sec("","壹","故事序章",f'<p>{LOREM}</p>')
-+sec("dark","貳","虛構世界背景",f'<div class="split"><p>{LOREM}</p>{ph("建築插畫")}</div>')
++sec("","壹","故事序章",'<p>開發與保存的拉扯逼近古蹟，沉睡的記憶也隨之甦醒。各方帶著算計踏入現場，在有限回合與利益角力間，決定這座建築的去留。</p>')
++sec("dark","貳","虛構世界背景",f'<div class="split"><p>表面是面臨拆遷危機的歷史古蹟，深處卻交疊著禁忌與異空間。探索地塊、面對節氣吉凶與雙數值考驗，每一步都將改寫結局。</p>{ph("建築插畫")}</div>')
 +sec("","參","文資保存危機",f'<p>{LOREM}（勿自行編造史實，請填入專題研究資料）</p>')
 +'<section><div class="wrap">'+sh("肆","主地圖探索")+f'<div class="world-real"><h3>現實空間</h3><p>{LOREM}</p>{ph("現實空間地圖","tall")}</div><div class="world-spirit"><h3>特殊空間</h3><p>{LOREM}</p>{ph("特殊空間地圖","tall")}</div></div></section>'
 +sec("dark","伍","特殊空間探索",cards([dcard(f"特殊空間 {i}") for i in"一二三"])))
