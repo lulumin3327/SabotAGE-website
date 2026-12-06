@@ -1,10 +1,11 @@
 /* 共用變數 */
 :root{
-  --temple-red:#752C29;
-  --paper:#D0B98C;
+  --temple-red:#c84729;
+  --temple-blue:#137173;
+  --white:#ffffff;
   --ink:#292723;
   --moss:#48564A;
-  --black:#171719;
+  --black:#000000;
   --crimson:#762C43;
   --paper-light:#E6D8B8;   /* 紙色淡階，用於大面積底色 */
   --paper-dim:#A8956C;     /* 次要文字(深底) */

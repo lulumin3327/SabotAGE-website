@@ -7,7 +7,7 @@
 body {
   font: var(--fs-base)/var(--lh-body) var(--font-body);
   background: var(--ink);
-  color: var(--paper);
+  color: var(--white);
 }
 img {
   max-width: 100%;
@@ -16,7 +16,7 @@ a {
   color: inherit;
 }
 :focus-visible {
-  outline: 2px solid var(--paper);
+  outline: 2px solid var(--white);
   outline-offset: 3px;
 }
 h1,
@@ -48,21 +48,21 @@ p + p {
 section {
   padding: var(--sp-6) 0;
 }
-.paper {
-  background: var(--paper);
+.white {
+  background: var(--white);
   color: var(--ink);
 }
-.paper .muted {
+.white .muted {
   color: var(--moss);
 }
 .dark {
   background: var(--black);
 }
 .crimson {
-  background: var(--crimson);
+  background: var(--moss);
 }
 .muted {
-  color: var(--paper-dim);
+  color: var(--white-dim);
 }
 .grid {
   display: grid;
@@ -81,7 +81,7 @@ section {
   top: 0;
   z-index: 10;
   background: var(--black);
-  border-bottom: 2px solid var(--temple-red);
+  border-bottom: 2px solid var(--temple-blue);
 }
 .nav .wrap {
   display: flex;
@@ -99,7 +99,7 @@ section {
   display: block;
   font: 400 0.6875rem var(--font-body);
   letter-spacing: 0.2em;
-  color: var(--paper-dim);
+  color: var(--white-dim);
 }
 .nav ul {
   display: flex;
@@ -115,7 +115,7 @@ section {
 }
 .nav li a:hover,
 .nav li a[aria-current] {
-  border-color: var(--temple-red);
+  border-color: var(--temple-blue);
 }
 .menu-btn {
   display: none;
@@ -131,9 +131,9 @@ section {
   display: inline-block;
   padding: 0.8rem 1.6rem;
   min-height: 44px;
-  background: var(--temple-red);
-  color: var(--paper-light);
-  border: 1px solid var(--temple-red);
+  background: var(--temple-blue);
+  color: var(--white-light);
+  border: 1px solid var(--temple-blue);
   text-decoration: none;
   font: 500 var(--fs-sm) var(--font-body);
   letter-spacing: 0.1em;
@@ -141,16 +141,16 @@ section {
   transition: var(--ease);
 }
 .btn:hover {
-  background: var(--paper);
+  background: var(--white);
   color: var(--ink);
 }
 .btn.ghost {
   background: none;
-  border-color: var(--paper);
+  border-color: var(--white);
   color: inherit;
 }
 .btn.ghost:hover {
-  background: var(--paper);
+  background: var(--white);
   color: var(--ink);
 }
 /* 區塊標題：印章式標記 */
@@ -165,8 +165,8 @@ section {
   place-items: center;
   width: 3.2rem;
   height: 3.2rem;
-  border: 2px solid var(--temple-red);
-  color: var(--temple-red);
+  border: 2px solid var(--temple-blue);
+  color: var(--temple-blue);
   font: 900 1rem var(--font-display);
   transform: rotate(-6deg);
   flex: none;
@@ -174,8 +174,8 @@ section {
 .dark .stamp,
 .crimson .stamp,
 .hero .stamp {
-  border-color: var(--paper);
-  color: var(--paper);
+  border-color: var(--white);
+  color: var(--white);
 }
 .label {
   display: inline-block;
@@ -191,9 +191,9 @@ section {
   outline-offset: -8px;
   padding: var(--sp-3);
 }
-.paper .frame {
+.white .frame {
   border-color: var(--ink);
-  outline-color: var(--temple-red);
+  outline-color: var(--temple-blue);
 }
 .ph {
   display: grid;
@@ -202,7 +202,7 @@ section {
   text-align: center;
   padding: var(--sp-2);
   font-size: var(--fs-sm);
-  color: var(--paper-dim);
+  color: var(--white-dim);
   background: repeating-linear-gradient(
     135deg,
     rgba(208, 185, 140, 0.08) 0 10px,
@@ -210,7 +210,7 @@ section {
   );
   border: 1px dashed var(--line);
 }
-.paper .ph {
+.white .ph {
   color: var(--moss);
   border-color: var(--moss);
 }
@@ -228,7 +228,7 @@ section {
 .hero {
   background: linear-gradient(180deg, var(--black), var(--ink) 120%);
   padding: var(--sp-6) 0 var(--sp-5);
-  border-bottom: 2px solid var(--temple-red);
+  border-bottom: 2px solid var(--temple-blue);
 }
 .hero .split {
   grid-template-columns: 1.1fr 0.9fr;
@@ -246,7 +246,7 @@ section {
 .page-head {
   padding: var(--sp-5) 0;
   background: var(--black);
-  border-bottom: 2px solid var(--temple-red);
+  border-bottom: 2px solid var(--temple-blue);
 }
 /* 卡片與圖鑑 */
 .tile-card,
@@ -255,9 +255,9 @@ details.card {
   border: var(--border);
   padding: var(--sp-2);
 }
-.paper .tile-card,
-.paper details.card {
-  background: var(--paper-light);
+.white .tile-card,
+.white details.card {
+  background: var(--white-light);
   border-color: var(--ink);
 }
 details summary {
@@ -297,9 +297,9 @@ details > div {
 }
 .chip[aria-pressed="true"],
 .chip[aria-selected="true"] {
-  background: var(--temple-red);
-  border-color: var(--temple-red);
-  color: var(--paper-light);
+  background: var(--temple-blue);
+  border-color: var(--temple-blue);
+  color: var(--white-light);
 }
 [hidden] {
   display: none !important;
@@ -319,14 +319,14 @@ details > div {
 }
 .steps li {
   counter-increment: s;
-  border-left: 3px solid var(--temple-red);
+  border-left: 3px solid var(--temple-blue);
   padding-left: var(--sp-2);
 }
 .steps li::before {
   content: "步驟 " counter(s);
   display: block;
   font-size: var(--fs-xs);
-  color: var(--paper-dim);
+  color: var(--white-dim);
 }
 /* 世界觀切換 */
 body[data-space="spirit"] {
@@ -338,11 +338,11 @@ body:not([data-space="spirit"]) .world-spirit {
   display: none;
 }
 .world-spirit {
-  background: var(--crimson);
+  background: var(--moss);
   padding: var(--sp-4);
 }
 .world-real {
-  background: var(--paper);
+  background: var(--white);
   color: var(--ink);
   padding: var(--sp-4);
 }
@@ -355,7 +355,7 @@ body:not([data-space="spirit"]) .world-spirit {
 }
 .tilemap button {
   aspect-ratio: 1;
-  background: var(--paper-light);
+  background: var(--white-light);
   color: var(--ink);
   border: 2px solid var(--ink);
   font: inherit;
@@ -363,11 +363,11 @@ body:not([data-space="spirit"]) .world-spirit {
   cursor: pointer;
 }
 .tilemap button[aria-pressed="true"] {
-  outline: 3px solid var(--temple-red);
+  outline: 3px solid var(--temple-blue);
 }
 .tilemap.damaged button {
   background: var(--moss);
-  color: var(--paper);
+  color: var(--white);
   border-style: dashed;
   filter: saturate(0.5);
 }
@@ -390,7 +390,7 @@ body:not([data-space="spirit"]) .world-spirit {
 /* 頁尾 */
 footer {
   background: var(--black);
-  border-top: 2px solid var(--temple-red);
+  border-top: 2px solid var(--temple-blue);
   padding: var(--sp-5) 0 var(--sp-3);
   font-size: var(--fs-sm);
 }
@@ -418,7 +418,7 @@ footer ul {
     flex-direction: column;
     background: var(--black);
     padding: var(--sp-2) var(--sp-3);
-    border-bottom: 2px solid var(--temple-red);
+    border-bottom: 2px solid var(--temple-blue);
   }
   .nav ul.open {
     display: flex;
