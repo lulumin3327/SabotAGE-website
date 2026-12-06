@@ -1,6 +1,6 @@
 # 產生 7 個頁面（共用導覽列與頁尾）。執行：python3 build.py
-P=[("index","首頁","Home"),("world","世界觀","World"),("gameplay","遊戲玩法","Gameplay"),("characters","角色圖鑑","Characters"),("compendium","遊戲圖鑑","Compendium"),("collection","作品典藏","Collection"),("about","關於我們","About")]
-# 首頁使用插畫式入口（取代一般導覽列），內容與 index.html 同步
+P=[("explore","首頁","Home"),("world","世界觀","World"),("gameplay","遊戲玩法","Gameplay"),("characters","角色圖鑑","Characters"),("compendium","遊戲圖鑑","Compendium"),("collection","作品典藏","Collection"),("about","關於我們","About")]
+# index.html 是插畫式入口頁（只有這個畫面），按「進入探索」才進到 explore.html（網站首頁內容）
 LANDING='''
     <header class="landing">
         <!-- 背景插畫【待補】：團隊提供廟宇、兩側柱飾、下方拱橋插畫後，替換 .landing-art 內的 SVG 佔位圖 -->
@@ -39,14 +39,14 @@ LANDING='''
             </nav>
         </div>
 
-        <!-- 【暫定】腳印圖示待補。進入探索：先捲動到下方首頁內容，之後可改為連到指定頁面 -->
-        <a class="enter" href="#explore">進入探索</a>
+        <!-- 【暫定】腳印圖示待補 -->
+        <a class="enter" href="explore.html">進入探索</a>
     </header>
 '''
 def page(k,title,body,head=""):
     nav="".join(f'<li><a href="{f}.html"{" aria-current=page" if f==k else ""}>{z}</a></li>' for f,z,_ in P)
-    return f'''<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}｜蝕古不化 SabotAGE</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/tokens.css">{'<link rel="stylesheet" href="css/home.css">' if k=="index" else ""}</head><body>
-{LANDING if k=="index" else f'''<header class="nav"><div class="wrap"><a class="logo" href="index.html">蝕古不化<small>SABOTAGE</small></a><nav aria-label="主選單"><ul id="menu">{nav}</ul></nav><a class="btn" href="gameplay.html">前往體驗</a><button class="menu-btn" aria-expanded="false" aria-controls="menu">選單</button></div></header>'''}
+    return f'''<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}｜蝕古不化 SabotAGE</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/tokens.css"></head><body>
+<header class="nav"><div class="wrap"><a class="logo" href="index.html">蝕古不化<small>SABOTAGE</small></a><nav aria-label="主選單"><ul id="menu">{nav}</ul></nav><a class="btn" href="gameplay.html">前往體驗</a><button class="menu-btn" aria-expanded="false" aria-controls="menu">選單</button></div></header>
 <main>{body}</main>
 <footer><div class="wrap"><div class="grid"><div><strong class="logo">蝕古不化 SABOTAGE</strong><p class="muted">原創台灣民俗恐怖桌遊。【待補：學校／系所／畢業展資訊】</p></div><ul>{"".join(f'<li><a href="{f}.html">{z}</a></li>' for f,z,_ in P[:4])}</ul><ul>{"".join(f'<li><a href="{f}.html">{z}</a></li>' for f,z,_ in P[4:])}<li>【待補：社群連結】</li></ul></div><p class="muted" style="margin-top:2rem">© 2026 蝕古不化 SabotAGE ｜畢業專題作品</p></div></footer><script src="js/main.js"></script></body></html>'''
 def sh(n,t,sub=""): return f'<div class="sh"><span class="stamp">{n}</span><div><h2>{t}</h2>{f"<p class=muted>{sub}</p>" if sub else ""}</div></div>'
@@ -59,7 +59,7 @@ LOREM="【文案待補】此處放入專題實際內容。"
 out={}
 # HOME
 feat=[("動態地塊","地塊拼接建構建築"),("雙層地圖","現實與特殊空間探索"),("節氣事件","節氣影響局勢"),("HP／SAN","生存與理智系統"),("多陣營結局","選擇決定走向")]
-out["index"]=(sec("paper","壹","遊戲簡介",f'<div class="split"><p>{LOREM}遊戲類型：【待補】。核心概念：【待補】。</p>{ph("遊戲介紹圖")}</div>').replace('<section class="paper">','<section class="paper" id="explore">',1)
+out["explore"]=(sec("paper","壹","遊戲簡介",f'<div class="split"><p>{LOREM}遊戲類型：【待補】。核心概念：【待補】。</p>{ph("遊戲介紹圖")}</div>')
 +sec("dark","貳","核心特色",cards([f'<div class="frame"><h3>{a}</h3><p class="muted">{b}</p></div>' for a,b in feat]))
 +sec("crimson","參","世界觀預覽",f'<div class="split">{ph("歷史建築")}<div><p>{LOREM}</p><a class="btn ghost" href="world.html">進入世界觀</a></div></div>')
 +sec("paper","肆","遊戲配件預覽",cards([ph(x,"sq") for x in["遊戲版圖","卡牌","地塊","配件"]]))
@@ -116,3 +116,5 @@ out["about"]=(head("關於我們","設計理念、議題轉譯與團隊")
 import sys
 OUT=sys.argv[1] if len(sys.argv)>1 else "."
 for k,z,_ in P: open(OUT+"/"+k+".html","w",encoding="utf-8").write(page(k,z,out[k]))
+# 入口頁：只有插畫畫面，沒有導覽列與頁尾
+open(OUT+"/index.html","w",encoding="utf-8").write(f'''<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>蝕古不化 SabotAGE</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/home.css"></head><body class="landing-page">{LANDING}</body></html>''')
