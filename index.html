@@ -1,31 +1,543 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>蝕古不化 SabotAGE</title><link rel="stylesheet" href="css/style.css?v=202612061634"><link rel="stylesheet" href="css/tokens.css?v=202612061634"><link rel="stylesheet" href="css/home.css?v=202612061634"></head><body class="landing-page">
-<header class="landing">
-  <div class="stage">
-    <!-- 圖層由下往上：背景漸層 → 黑太陽 → 山 → 房子 → 柱身 → 柱身上方 → 拱橋 → 綠色框框 -->
-    <div class="layers" aria-hidden="true">
-      <img class="l-sun" src="images/home/sun.webp" alt="">
-      <img class="l-mountains" src="images/home/mountains.webp" alt="">
-      <img class="l-houses" src="images/home/houses.webp" alt="">
-      <div class="l-pillar left"></div>
-      <div class="l-pillar right"></div>
-      <img class="l-corner left" src="images/home/corner-l.webp" alt="">
-      <img class="l-corner right" src="images/home/corner-r.webp" alt="">
-      <img class="l-arch" src="images/home/arch.webp" alt="">
-      <div class="l-frame"></div>
+
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="蝕古不化 SabotAGE，一款結合台灣文資保存議題、民俗怪談與陣營博弈的原創桌遊。">
+  <title>蝕古不化 SabotAGE</title>
+
+  <link rel="stylesheet" href="css/style.css?v=202612061634">
+  <link rel="stylesheet" href="css/tokens.css?v=202612061634">
+  <link rel="stylesheet" href="css/home.css?v=202612061634">
+</head>
+
+<body class="landing-page">
+
+  <header class="landing">
+    <div class="stage">
+
+      <div class="layers" aria-hidden="true">
+        <img class="l-sun" src="images/home/sun.webp" alt="">
+        <img class="l-mountains" src="images/home/mountains.webp" alt="">
+        <img class="l-houses" src="images/home/houses.webp" alt="">
+
+        <div class="l-pillar left"></div>
+        <div class="l-pillar right"></div>
+
+        <img class="l-corner left" src="images/home/corner-l.webp" alt="">
+        <img class="l-corner right" src="images/home/corner-r.webp" alt="">
+        <img class="l-arch" src="images/home/arch.webp" alt="">
+
+        <div class="l-frame"></div>
+      </div>
+
+      <h1 class="crest-logo">
+        <img src="images/home/logo.webp" alt="蝕古不化 SabotAGE">
+      </h1>
+
+      <nav class="crest" aria-label="主選單">
+        <ul role="list">
+          <li class="n-char">
+            <a href="characters.html">角色圖鑑</a>
+          </li>
+          <li class="n-comp">
+            <a href="compendium.html">遊戲圖鑑</a>
+          </li>
+          <li class="n-play">
+            <a href="gameplay.html">遊戲玩法</a>
+          </li>
+          <li class="n-coll">
+            <a href="collection.html">作品典藏</a>
+          </li>
+          <li class="n-world">
+            <a href="world.html">世界觀</a>
+          </li>
+          <li class="n-about">
+            <a href="about.html">關於我們</a>
+          </li>
+        </ul>
+      </nav>
+
+      <a class="enter" href="explore.html">進入探索</a>
+
     </div>
-    <h1 class="crest-logo"><img src="images/home/logo.webp" alt="蝕古不化 SabotAGE"></h1>
-    <nav class="crest" aria-label="主選單">
-      <ul role="list">
-        <li class="n-char"><a href="characters.html">角色圖鑑</a></li>
-        <li class="n-comp"><a href="compendium.html">遊戲圖鑑</a></li>
-        <li class="n-play"><a href="gameplay.html">遊戲玩法</a></li>
-        <li class="n-coll"><a href="collection.html">作品典藏</a></li>
-        <li class="n-world"><a href="world.html">世界觀</a></li>
-        <li class="n-about"><a href="about.html">關於我們</a></li>
-      </ul>
-    </nav>
-    <!-- 【暫定】腳印圖示待補 -->
-    <a class="enter" href="explore.html">進入探索</a>
-  </div>
-</header>
-</body></html>
+  </header>
+
+
+  <!-- =========================
+       首頁下方內容
+  ========================== -->
+  <main class="home-content">
+
+    <!-- 遊戲簡介 -->
+    <section class="home-section home-paper" id="introduction">
+      <div class="wrap">
+
+        <div class="home-section-heading">
+          <span class="home-eyebrow">ABOUT THE GAME</span>
+          <h2>遊戲簡介</h2>
+          <p class="home-heading-en">A GAME ABOUT HERITAGE AND CHOICES</p>
+        </div>
+
+        <div class="home-intro-grid">
+
+          <div class="home-intro-copy">
+            <span class="home-stamp">SABOTAGE ARCHIVE</span>
+
+            <h3>當古蹟不再只是古蹟，<br>你還願意相信眼前所見嗎？</h3>
+
+            <p>
+              一座承載歷史記憶的建築，因為不同立場的人們而陷入爭議。
+              有人希望保存它的原貌，有人認為拆除才是必要的選擇，
+              而在眾人尚未察覺之時，某種不屬於現實的存在，
+              也悄悄滲入了這座建築。
+            </p>
+
+            <p>
+              《蝕古不化 SabotAGE》是一款結合台灣本土文化資產保存議題、
+              民俗怪談與陣營博弈的原創桌上遊戲。
+              玩家將在有限的資源與不斷變化的局勢中，
+              做出選擇、影響局面，並共同決定建築最後的命運。
+            </p>
+
+            <a class="home-link" href="gameplay.html">
+              了解遊戲玩法 <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="home-intro-visual">
+            <div class="home-image-placeholder home-intro-image">
+              <span>GAME VISUAL</span>
+              <p>遊戲主視覺／情境圖片</p>
+            </div>
+            <div class="home-image-caption">
+              <span>FIG. 01</span>
+              <span>THE FORGOTTEN HERITAGE</span>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="home-info-row">
+          <div>
+            <span>GAME TYPE</span>
+            <strong>陣營博弈・策略推演</strong>
+          </div>
+          <div>
+            <span>GAME THEME</span>
+            <strong>文化資產・民俗怪談</strong>
+          </div>
+          <div>
+            <span>GAME EXPERIENCE</span>
+            <strong>探索・建構・抉擇</strong>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- 核心特色 -->
+    <section class="home-section home-dark" id="features">
+      <div class="wrap">
+
+        <div class="home-section-heading">
+          <span class="home-eyebrow">GAME FEATURES</span>
+          <h2>核心特色</h2>
+          <p class="home-heading-en">MORE THAN A BOARD GAME</p>
+          <p class="home-heading-desc">
+            從地圖建構到角色立場，每一次行動都可能改變故事的走向。
+          </p>
+        </div>
+
+        <div class="home-feature-grid">
+
+          <article class="home-feature-card">
+            <span class="home-feature-number">01</span>
+            <div class="home-feature-symbol">▦</div>
+            <h3>動態地塊拼放</h3>
+            <p>
+              地圖並非固定不變。玩家透過地塊拼放與局勢變化，
+              逐步改寫探索路線，讓每場遊戲都產生不同的空間體驗。
+            </p>
+          </article>
+
+          <article class="home-feature-card">
+            <span class="home-feature-number">02</span>
+            <div class="home-feature-symbol">◈</div>
+            <h3>雙層空間交錯</h3>
+            <p>
+              現實與特殊空間相互交疊，同一處場景可能隱藏不同狀態，
+              玩家必須在兩個空間之間尋找線索與生存方式。
+            </p>
+          </article>
+
+          <article class="home-feature-card">
+            <span class="home-feature-number">03</span>
+            <div class="home-feature-symbol">☯</div>
+            <h3>節氣事件變數</h3>
+            <p>
+              隨著節氣推移，遊戲環境與事件也會產生變化。
+              時間不只是背景，而是影響局勢的重要因素。
+            </p>
+          </article>
+
+          <article class="home-feature-card">
+            <span class="home-feature-number">04</span>
+            <div class="home-feature-symbol">✣</div>
+            <h3>HP／SAN 雙重生存</h3>
+            <p>
+              玩家不只需要維持身體狀態，也必須面對精神層面的威脅。
+              當理智逐漸崩解，探索也將變得更加危險。
+            </p>
+          </article>
+
+          <article class="home-feature-card">
+            <span class="home-feature-number">05</span>
+            <div class="home-feature-symbol">⚖</div>
+            <h3>多方立場博弈</h3>
+            <p>
+              不同角色擁有各自的目標與價值觀。
+              保存、拆除與其他立場彼此衝突，沒有任何選擇能讓所有人滿意。
+            </p>
+          </article>
+
+          <article class="home-feature-card">
+            <span class="home-feature-number">06</span>
+            <div class="home-feature-symbol">✧</div>
+            <h3>多重故事結局</h3>
+            <p>
+              玩家在過程中的行動將逐漸累積影響，
+              最終導向不同結果，決定這座建築與其中眾人的未來。
+            </p>
+          </article>
+
+        </div>
+
+        <div class="home-section-more">
+          <a class="home-link home-link-light" href="gameplay.html">
+            探索完整玩法 <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- 世界觀預覽 -->
+    <section class="home-section home-world" id="world">
+      <div class="wrap">
+
+        <div class="home-world-layout">
+
+          <div class="home-world-visual">
+            <div class="home-image-placeholder home-world-image">
+              <span>WORLD VIEW</span>
+              <p>歷史建築／特殊空間情境圖</p>
+            </div>
+            <div class="home-world-seal">異常<br>檔案</div>
+          </div>
+
+          <div class="home-world-copy">
+            <span class="home-eyebrow">THE WORLD</span>
+            <h2>世界觀預覽</h2>
+            <p class="home-heading-en">BETWEEN HISTORY AND THE UNKNOWN</p>
+
+            <h3>一座建築，兩個世界。<br>一段歷史，無數種真相。</h3>
+
+            <p>
+              在這個架空的古蹟世界裡，歷史不只是被保存下來的紀錄，
+              也可能是某種無法解釋的存在。
+            </p>
+
+            <p>
+              當建築的過去逐漸浮現，現實與異常之間的界線開始模糊。
+              玩家將進入這座充滿未知的空間，
+              在探索中拼湊事件真相，也面對各自無法迴避的立場。
+            </p>
+
+            <a class="home-link" href="world.html">
+              進入世界觀 <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- 遊戲配件預覽 -->
+    <section class="home-section home-paper home-components" id="components">
+      <div class="wrap">
+
+        <div class="home-section-heading">
+          <span class="home-eyebrow">GAME COMPONENTS</span>
+          <h2>遊戲配件預覽</h2>
+          <p class="home-heading-en">THE OBJECTS OF THE GAME</p>
+          <p class="home-heading-desc">
+            每一件配件都是遊戲體驗的一部分，也是建構世界的重要媒介。
+          </p>
+        </div>
+
+        <div class="home-component-grid">
+
+          <article class="home-component-card">
+            <div class="home-image-placeholder home-component-image">
+              <span>BOARD</span>
+              <p>遊戲版圖</p>
+            </div>
+            <div class="home-component-caption">
+              <span>01 / BOARD</span>
+              <h3>遊戲版圖</h3>
+              <p>構築探索空間，承載每一次行動與變化。</p>
+            </div>
+          </article>
+
+          <article class="home-component-card">
+            <div class="home-image-placeholder home-component-image">
+              <span>CARDS</span>
+              <p>卡牌設計</p>
+            </div>
+            <div class="home-component-caption">
+              <span>02 / CARDS</span>
+              <h3>遊戲卡牌</h3>
+              <p>事件、資源與各種未知因素交織而成的遊戲資訊。</p>
+            </div>
+          </article>
+
+          <article class="home-component-card">
+            <div class="home-image-placeholder home-component-image">
+              <span>TILES</span>
+              <p>地塊設計</p>
+            </div>
+            <div class="home-component-caption">
+              <span>03 / TILES</span>
+              <h3>動態地塊</h3>
+              <p>透過拼放與變動，讓每次探索都有不同的可能。</p>
+            </div>
+          </article>
+
+          <article class="home-component-card">
+            <div class="home-image-placeholder home-component-image">
+              <span>OBJECTS</span>
+              <p>遊戲配件</p>
+            </div>
+            <div class="home-component-caption">
+              <span>04 / OBJECTS</span>
+              <h3>遊戲配件</h3>
+              <p>從視覺到操作細節，完整建立遊戲的沉浸氛圍。</p>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="home-section-more">
+          <a class="home-link" href="collection.html">
+            瀏覽作品典藏 <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- 角色預覽 -->
+    <section class="home-section home-dark home-characters" id="characters">
+      <div class="wrap">
+
+        <div class="home-section-heading">
+          <span class="home-eyebrow">CHARACTER FILES</span>
+          <h2>角色預覽</h2>
+          <p class="home-heading-en">EVERYONE HAS THEIR OWN BELIEF</p>
+          <p class="home-heading-desc">
+            在這座建築裡，每個人都帶著自己的目的而來。
+            你所相信的，未必是其他人眼中的正確答案。
+          </p>
+        </div>
+
+        <div class="home-character-grid">
+
+          <article class="home-character-card">
+            <div class="home-image-placeholder home-character-image">
+              <span>FACTION 01</span>
+              <p>角色視覺</p>
+            </div>
+            <div class="home-character-copy">
+              <span>THE PRESERVATION</span>
+              <h3>保存立場</h3>
+              <p>
+                相信歷史與文化記憶具有不可取代的價值，
+                希望讓建築及其背後的故事得以延續。
+              </p>
+            </div>
+          </article>
+
+          <article class="home-character-card">
+            <div class="home-image-placeholder home-character-image">
+              <span>FACTION 02</span>
+              <p>角色視覺</p>
+            </div>
+            <div class="home-character-copy">
+              <span>THE DEMOLITION</span>
+              <h3>拆除立場</h3>
+              <p>
+                對建築的存在抱持不同看法，
+                認為有些問題必須透過拆除或改變才能解決。
+              </p>
+            </div>
+          </article>
+
+          <article class="home-character-card">
+            <div class="home-image-placeholder home-character-image">
+              <span>FACTION 03</span>
+              <p>角色視覺</p>
+            </div>
+            <div class="home-character-copy">
+              <span>THE UNKNOWN</span>
+              <h3>特殊角色</h3>
+              <p>
+                置身於不同立場與未知事件之間，
+                可能掌握著改變局勢的關鍵。
+              </p>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="home-section-more">
+          <a class="home-link home-link-light" href="characters.html">
+            查看完整角色圖鑑 <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- 多重結局 -->
+    <section class="home-section home-endings" id="endings">
+      <div class="wrap">
+
+        <div class="home-section-heading">
+          <span class="home-eyebrow">MULTIPLE ENDINGS</span>
+          <h2>多重結局</h2>
+          <p class="home-heading-en">EVERY CHOICE LEAVES A TRACE</p>
+        </div>
+
+        <div class="home-ending-intro">
+          <p>
+            「當一座建築的命運掌握在不同的人手中，<br>
+            你所做出的選擇，究竟是在保存歷史，還是在改寫歷史？」
+          </p>
+        </div>
+
+        <div class="home-ending-grid">
+
+          <article class="home-ending-card">
+            <span class="home-ending-mark">ENDING A</span>
+            <div class="home-ending-symbol">Ⅰ</div>
+            <h3>保存</h3>
+            <p>建築的記憶是否能夠延續，取決於玩家的選擇。</p>
+          </article>
+
+          <article class="home-ending-card">
+            <span class="home-ending-mark">ENDING B</span>
+            <div class="home-ending-symbol">Ⅱ</div>
+            <h3>消逝</h3>
+            <p>當改變成為唯一的道路，原有的一切又將何去何從？</p>
+          </article>
+
+          <article class="home-ending-card">
+            <span class="home-ending-mark">ENDING C</span>
+            <div class="home-ending-symbol">Ⅲ</div>
+            <h3>異變</h3>
+            <p>當未知的力量介入，故事可能走向無法預料的結果。</p>
+          </article>
+
+        </div>
+
+        <p class="home-ending-note">
+          * 以上為首頁概念展示，正式結局內容以遊戲實際設定為準。
+        </p>
+
+      </div>
+    </section>
+
+
+    <!-- 最終 CTA -->
+    <section class="home-section home-cta">
+      <div class="wrap">
+
+        <span class="home-eyebrow">ENTER THE UNKNOWN</span>
+
+        <h2>走進這座建築，<br>尋找被遺忘的真相。</h2>
+
+        <p>
+          歷史、信念與未知交錯的故事即將展開。<br>
+          這一次，換你決定它的命運。
+        </p>
+
+        <div class="home-cta-actions">
+          <a class="home-button home-button-primary" href="world.html">
+            進入世界觀
+          </a>
+          <a class="home-button home-button-outline" href="collection.html">
+            瀏覽作品典藏
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- =========================
+       FOOTER
+  ========================== -->
+  <footer class="home-footer">
+    <div class="wrap">
+
+      <div class="home-footer-main">
+
+        <div class="home-footer-brand">
+          <span class="home-footer-logo">蝕古不化</span>
+          <span class="home-footer-en">SabotAGE</span>
+          <p>
+            一款結合台灣文化資產保存議題、<br>
+            民俗怪談與陣營博弈的原創桌遊。
+          </p>
+        </div>
+
+        <div class="home-footer-nav">
+          <h3>EXPLORE</h3>
+          <a href="world.html">世界觀</a>
+          <a href="gameplay.html">遊戲玩法</a>
+          <a href="characters.html">角色圖鑑</a>
+          <a href="compendium.html">遊戲圖鑑</a>
+          <a href="collection.html">作品典藏</a>
+          <a href="about.html">關於我們</a>
+        </div>
+
+        <div class="home-footer-info">
+          <h3>PROJECT INFO</h3>
+          <p>國立雲林科技大學</p>
+          <p>視覺傳達設計系</p>
+          <p>畢業專題製作</p>
+          <p>SabotAGE</p>
+        </div>
+
+      </div>
+
+      <div class="home-footer-bottom">
+        <span>© SabotAGE. All Rights Reserved.</span>
+        <span>DESIGNED BY VISUAL COMMUNICATION DESIGN</span>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>
